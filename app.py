@@ -81,7 +81,8 @@ def get_available_models():
     if not os.path.exists(MODELS_DIR):
         os.makedirs(MODELS_DIR)
         return []
-    return [d for d in os.listdir(MODELS_DIR) if os.path.isdir(os.path.join(MODELS_DIR, d))]
+    # Using sorted() guarantees 1_, 2_, 3_, 4_, 5_ order on any operating system
+    return sorted([d for d in os.listdir(MODELS_DIR) if os.path.isdir(os.path.join(MODELS_DIR, d))])
 
 @st.cache_resource
 def load_selected_model(model_name):
